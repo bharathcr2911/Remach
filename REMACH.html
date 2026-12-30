@@ -1,0 +1,1592 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReMach — Unified Industrial Machinery Marketplace | Buy • Sell • Reuse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#1685FF',
+        'light-blue': '#55B4FF',
+        'dark-navy': '#0B1426',
+        'primary': '#1685FF',
+        'on-primary': '#001B3E',
+        'primary-container': '#00458D',
+        'on-primary-container': '#D6E3FF',
+        'secondary': '#7491C6',
+        'on-secondary': '#001B3E',
+        'secondary-container': '#274777',
+        'on-secondary-container': '#DAE2FC',
+        'surface': '#0B1426',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#101C33',
+        'surface-container': '#131B2E',
+        'surface-container-high': '#1B263E',
+        'surface-container-highest': '#283044',
+        'on-surface-variant': '#A2ABC3',
+        'outline': '#565E74',
+        'outline-variant': '#283044',
+        'success': '#34D399',
+        'on-success': '#002114',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#261A00',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- UNIFIED STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <button aria-label="ReMach Home" class="flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm bg-transparent border-0 p-0 cursor-pointer" data-nav="home" type="button">
+          <svg aria-label="ReMach — Buy • Sell • Reuse" fill="none" height="44" role="img" viewBox="0 0 320 88" width="160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="remachBlue" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#1685FF"></stop>
+                <stop offset="100%" stop-color="#55B4FF"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M56 12L61 4L70 6L69 15C72 16 75 18 78 20L85 15L91 22L85 29C87 32 88 35 89 38L97 39L97 48L89 49C88 52 87 55 85 58L91 65L85 72L78 67C75 69 72 71 69 72L70 81L61 83L56 75C52 75 49 75 46 74L40 81L32 77L34 68C31 66 28 63 26 60L18 62L14 54L21 49C20 46 20 42 21 39L14 34L18 26L26 28C28 25 31 22 34 20L32 11L40 7L46 14C49 13 52 12 56 12Z" fill="url(#remachBlue)"></path>
+            <circle cx="57" cy="44" fill="#0B1426" r="24"></circle>
+            <path d="M40 44C40 29 52 18 69 18C77 18 84 20 89 24C81 21 72 21 64 24C52 28 45 37 45 47C45 57 52 65 64 69C71 71 79 71 86 68C81 72 74 74 66 74C50 74 40 61 40 44Z" fill="url(#remachBlue)"></path>
+            <g transform="skewX(-12)">
+              <text fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="40" font-weight="700" letter-spacing="-1" x="90" y="54">Re</text>
+              <text fill="url(#remachBlue)" font-family="Poppins, sans-serif" font-size="40" font-weight="700" letter-spacing="-1" x="143" y="54">Mach</text>
+            </g>
+            <line stroke="#A2ABC3" stroke-width="1.5" x1="88" x2="124" y1="69" y2="69"></line>
+            <text fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12.5" font-style="italic" font-weight="500" letter-spacing="0.6" text-anchor="middle" x="196" y="73">Buy • Sell • Reuse</text>
+            <line stroke="#A2ABC3" stroke-width="1.5" x1="268" x2="306" y1="69" y2="69"></line>
+          </svg>
+        </button>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-md">
+          <button class="nav-tab font-label text-label-md text-light-blue bg-transparent border-0 cursor-pointer transition-colors" data-nav="home" type="button">Home</button>
+          <button class="nav-tab font-label text-label-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer transition-colors" data-nav="marketplace" type="button">Marketplace</button>
+          <button class="nav-tab font-label text-label-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer transition-colors" data-nav="compare" type="button">Compare</button>
+          <button class="nav-tab font-label text-label-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer transition-colors" data-nav="details" type="button">Details</button>
+          <button class="nav-tab font-label text-label-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer transition-colors" data-nav="sell" type="button">Sell Equipment</button>
+          <button class="nav-tab font-label text-label-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer transition-colors" data-nav="verification" type="button">Verification</button>
+          <button class="nav-tab font-label text-label-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer transition-colors" data-nav="buyer" type="button">Buyer Dashboard</button>
+          <button class="nav-tab font-label text-label-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer transition-colors" data-nav="seller" type="button">Seller Dashboard</button>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-gutter-sm shrink-0">
+          <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:border-primary transition-colors" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" id="open-auth-modal" type="button">
+            <span>Login / Register</span>
+          </button>
+        </div>
+
+        <button aria-controls="mobile-nav-drawer" aria-expanded="false" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-high text-on-surface border border-outline-variant" id="mobile-menu-toggle" type="button">
+          <span aria-hidden="true" class="material-symbols-outlined text-title-lg">menu</span>
+        </button>
+      </div>
+
+      <div class="lg:hidden border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md flex flex-col gap-gutter-md" hidden id="mobile-nav-drawer">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+          <button class="nav-tab text-left font-label text-label-lg text-light-blue py-1 bg-transparent border-0" data-nav="home" type="button">Home</button>
+          <button class="nav-tab text-left font-label text-label-lg text-on-surface-variant py-1 bg-transparent border-0" data-nav="marketplace" type="button">Marketplace</button>
+          <button class="nav-tab text-left font-label text-label-lg text-on-surface-variant py-1 bg-transparent border-0" data-nav="compare" type="button">Compare</button>
+          <button class="nav-tab text-left font-label text-label-lg text-on-surface-variant py-1 bg-transparent border-0" data-nav="details" type="button">Details</button>
+          <button class="nav-tab text-left font-label text-label-lg text-on-surface-variant py-1 bg-transparent border-0" data-nav="sell" type="button">Sell Equipment</button>
+          <button class="nav-tab text-left font-label text-label-lg text-on-surface-variant py-1 bg-transparent border-0" data-nav="verification" type="button">Verification</button>
+          <button class="nav-tab text-left font-label text-label-lg text-on-surface-variant py-1 bg-transparent border-0" data-nav="buyer" type="button">Buyer Dashboard</button>
+          <button class="nav-tab text-left font-label text-label-lg text-on-surface-variant py-1 bg-transparent border-0" data-nav="seller" type="button">Seller Dashboard</button>
+        </nav>
+        <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button class="flex-1 py-2.5 px-gutter-md rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg" id="open-auth-modal-mobile" type="button">Login / Register</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: HOME & LANDING (Module 1)                         -->
+      <!-- ========================================================= -->
+      <div data-view="home">
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden border-b border-outline-variant">
+          <div class="absolute inset-0">
+            <img alt="Precision CNC machining centers and industrial lathes on a modern factory floor" class="w-full h-full object-cover opacity-30" src="https://lh3.googleusercontent.com/aida/ALJJyrC4YugYRvfrgwxagHy0U9ctLieNUsGny0B6ntJ6niXKvY45Nf9qAfFmuAIRY85Wr2xAgeIELQQihx5eM9nW95OXTEPtqX0YLHr1uNIf6nGf-aD15z_a4PlvphDFEa6yXN0vkPIla8ZMi7ui43rVhrDHHQB1Tse6m-S4TUe8FxKgozd6X25MvLlLzIW7Q3AA9BTRCYBH9S-y9ComPpDlYTLRM04pz_7QjG4YySBQwvZnDHkCyg8n9rhJ">
+            <div class="absolute inset-0 bg-gradient-to-b from-surface/90 via-surface/85 to-surface"></div>
+          </div>
+          <div class="relative max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section lg:py-section-lg flex flex-col gap-gutter-xl">
+            <div class="max-w-3xl flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-1.5 rounded-full bg-surface-container-high border border-outline-variant">
+                <span aria-hidden="true" class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="font-label text-label-md text-on-surface-variant">Serving Mysuru &amp; Karnataka Industrial Hubs</span>
+              </div>
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                Give Machines a New Purpose
+              </h1>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+                Buy, sell and discover quality pre-owned industrial machinery across Mysuru, Bengaluru, Hubballi, and Belagavi.
+              </p>
+            </div>
+
+            <!-- HERO SEARCH BAR -->
+            <div class="max-w-4xl w-full">
+              <form class="flex flex-col md:flex-row items-stretch md:items-center w-full rounded-md bg-surface-container border border-outline-variant p-gutter-sm gap-gutter-sm focus-within:border-primary transition-colors" id="hero-search-form" role="search">
+                <div class="flex items-center flex-1 gap-gutter-sm px-gutter-sm">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0">search</span>
+                  <input aria-label="Search industrial machinery" class="w-full bg-transparent border-0 text-on-surface placeholder-on-surface-variant text-body-md py-2 focus:ring-0" id="hero-search-input" placeholder="Search CNC, lathe, compressor, generator, or brand..." type="search">
+                </div>
+                <div aria-hidden="true" class="hidden md:block w-px h-8 bg-outline-variant"></div>
+                <div class="flex items-center gap-gutter-sm px-gutter-sm md:w-56">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0">category</span>
+                  <label class="sr-only" for="hero-category-filter">Filter by machinery category</label>
+                  <select class="w-full bg-transparent border-0 text-on-surface text-body-md py-2 focus:ring-0 cursor-pointer" id="hero-category-filter">
+                    <option class="bg-surface-container text-on-surface" value="all">All Categories</option>
+                    <option class="bg-surface-container text-on-surface" value="cnc">CNC Machines</option>
+                    <option class="bg-surface-container text-on-surface" value="lathes">Lathes</option>
+                    <option class="bg-surface-container text-on-surface" value="compressors">Compressors</option>
+                    <option class="bg-surface-container text-on-surface" value="generators">Generators</option>
+                  </select>
+                </div>
+                <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 shrink-0" type="submit">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md">search</span>
+                  <span>Search</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRUST INDICATORS -->
+        <section aria-label="Platform Trust Indicators" class="bg-surface-container-low border-b border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <div class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-surface-container border border-outline-variant h-full">
+                <div class="w-11 h-11 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <span aria-hidden="true" class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-md text-on-surface">Verified &amp; Tested Machinery</h2>
+                  <p class="font-body text-body-md text-on-surface-variant">Badges are awarded only after an on-site ReMach technician completes physical testing.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-surface-container border border-outline-variant h-full">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">handshake</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-md text-on-surface">Trusted Sellers</h2>
+                  <p class="font-body text-body-md text-on-surface-variant">Direct B2B transactions with verified factories and machine workshops.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-surface-container border border-outline-variant h-full">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">location_on</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-title text-title-md text-on-surface">Karnataka Marketplace</h2>
+                  <p class="font-body text-body-md text-on-surface-variant">Focused across Mysuru, Bengaluru, Hubballi, and industrial clusters.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FEATURED MACHINERY -->
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance">Featured Machinery</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Sample listings for demonstration — Verified &amp; Tested badges appear only on units that passed inspection.</p>
+            </div>
+            <button class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline bg-transparent border-0 cursor-pointer shrink-0" data-nav="marketplace" type="button">
+              <span>Open Full Marketplace</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_forward</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch" id="home-featured-grid"></div>
+        </section>
+
+        <!-- BROWSE CATEGORIES -->
+        <section class="bg-surface-container-low border-y border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance">Browse Categories</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Explore pre-owned industrial equipment across core manufacturing categories.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+              <button class="cat-jump flex flex-col justify-between text-left gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-primary transition-colors h-full cursor-pointer" data-cat="cnc" type="button">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">precision_manufacturing</span></div>
+                <div><h3 class="font-title text-title-md text-on-surface">CNC Machines</h3><p class="font-body text-body-md text-on-surface-variant">VMC &amp; 5-Axis</p></div>
+              </button>
+              <button class="cat-jump flex flex-col justify-between text-left gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-primary transition-colors h-full cursor-pointer" data-cat="lathes" type="button">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">settings</span></div>
+                <div><h3 class="font-title text-title-md text-on-surface">Lathes</h3><p class="font-body text-body-md text-on-surface-variant">CNC &amp; Conventional</p></div>
+              </button>
+              <button class="cat-jump flex flex-col justify-between text-left gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-primary transition-colors h-full cursor-pointer" data-cat="compressors" type="button">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">compress</span></div>
+                <div><h3 class="font-title text-title-md text-on-surface">Compressors</h3><p class="font-body text-body-md text-on-surface-variant">Screw &amp; Piston</p></div>
+              </button>
+              <button class="cat-jump flex flex-col justify-between text-left gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-primary transition-colors h-full cursor-pointer" data-cat="generators" type="button">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">bolt</span></div>
+                <div><h3 class="font-title text-title-md text-on-surface">Generators</h3><p class="font-body text-body-md text-on-surface-variant">Diesel &amp; Silent DG</p></div>
+              </button>
+              <button class="cat-jump flex flex-col justify-between text-left gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-primary transition-colors h-full cursor-pointer" data-cat="all" type="button">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">electric_bolt</span></div>
+                <div><h3 class="font-title text-title-md text-on-surface">Industrial Motors</h3><p class="font-body text-body-md text-on-surface-variant">AC, Servo &amp; Drives</p></div>
+              </button>
+              <button class="cat-jump flex flex-col justify-between text-left gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-primary transition-colors h-full cursor-pointer" data-cat="all" type="button">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">build</span></div>
+                <div><h3 class="font-title text-title-md text-on-surface">Other Equipment</h3><p class="font-body text-body-md text-on-surface-variant">Presses &amp; Welders</p></div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- HOW REMACH WORKS -->
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance">How ReMach Works</h2>
+            <p class="font-body text-body-md text-on-surface-variant">A straightforward procurement process built for factories and workshops across Karnataka.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant h-full">
+              <div class="flex items-center justify-between">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">manage_search</span></div>
+                <span class="font-label text-label-md text-primary">Step 1</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface">Find &amp; Compare Machinery</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Filter pre-owned CNCs, lathes, compressors, and generators by category, hub, and Verified &amp; Tested status.</p>
+            </article>
+            <article class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant h-full">
+              <div class="flex items-center justify-between">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">forum</span></div>
+                <span class="font-label text-label-md text-primary">Step 2</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface">Connect with Sellers</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Review machine specifications, send enquiries, and track responses inside your Buyer Dashboard.</p>
+            </article>
+            <article class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant h-full">
+              <div class="flex items-center justify-between">
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">fact_check</span></div>
+                <span class="font-label text-label-md text-primary">Step 3</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface">Inspect &amp; Verify</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Certified technicians record spindle runout, electrical, and load tests before awarding the Verified &amp; Tested badge.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- VERIFICATION OVERVIEW -->
+        <section class="bg-surface-container-low border-y border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+              <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+                <div class="self-start">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" role="status">
+                    <span aria-hidden="true" class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                    <span>Verified &amp; Tested</span>
+                  </span>
+                </div>
+                <h2 class="font-headline text-headline-lg text-on-surface text-balance">Technician-Inspected Before You Commit</h2>
+                <p class="font-body text-body-lg text-on-surface-variant text-pretty">Every machine eligible for the Verified &amp; Tested badge undergoes an on-site mechanical, electrical, and operational inspection by certified industrial technicians in Mysuru and across Karnataka.</p>
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center gap-gutter-sm text-on-surface"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span><span class="font-body text-body-md">Spindle runout, axis backlash, and hydraulic pressure checks</span></li>
+                  <li class="flex items-center gap-gutter-sm text-on-surface"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span><span class="font-body text-body-md">Electrical cabinet, PLC diagnostics, and load-test verification</span></li>
+                  <li class="flex items-center gap-gutter-sm text-on-surface"><span aria-hidden="true" class="material-symbols-outlined text-title-lg text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span><span class="font-body text-body-md">Serial number, year of manufacture, and ownership documentation review</span></li>
+                </ul>
+                <div>
+                  <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:border-primary transition-colors" data-nav="verification" type="button">
+                    <span>Open Verification &amp; Inspection Portal</span>
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-6">
+                <div class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+                  <img alt="Certified industrial technician inspecting a CNC spindle with diagnostic equipment" class="w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBHKD8bEbqhh1J37ImBLezYQ1HsdNxp9QkEdLkk2-6FJK_mTDj6bCvDuTQLlYIH7sQV30EQL8VOkfujX0mAzAI9tzsWkfuwIE1B91N6Uvm7XorvsYOA9H807GnlhKFkTUJB1W6g_lldD2lTHUrqXfrnAl62_5pBkdFMmRcv6r0xdiyknVW9adfSeI39jOyKAm1foYLF4n0o5ku0-vhlGej_u5fj9bpcIBmg7NJR2frk4Y8nuQcKdoaqgQ">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SELLER CTA -->
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section">
+          <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl lg:p-section flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md max-w-2xl">
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance">Have Unused Machinery? Give It a New Purpose.</h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty">Turn idle CNCs, lathes, compressors, or power equipment into working capital by reaching serious industrial buyers across Mysuru and Karnataka.</p>
+            </div>
+            <div class="shrink-0">
+              <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90" data-nav="sell" type="button">
+                <span>List Your Machinery</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: MARKETPLACE & COMPARE (Modules 2, 3, 8)           -->
+      <!-- ========================================================= -->
+      <div data-view="marketplace" hidden>
+        <section class="bg-surface-container-low border-b border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h1 class="font-headline text-headline-lg text-on-surface">Karnataka Machinery Marketplace</h1>
+                <p class="font-body text-body-md text-on-surface-variant">Browse, filter, save, and compare industrial equipment across Mysuru, Bengaluru, and Hubballi.</p>
+              </div>
+              <button class="self-start lg:self-auto px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90" data-nav="sell" type="button">+ List Equipment</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md p-gutter-md rounded-md bg-surface-container border border-outline-variant">
+              <div class="md:col-span-4 flex items-center gap-gutter-sm bg-surface-container-low border border-outline-variant rounded px-gutter-md">
+                <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant">search</span>
+                <input aria-label="Search marketplace" class="w-full bg-transparent border-0 py-2 text-body-md text-on-surface focus:ring-0" id="mkt-query" placeholder="Search machine, brand, or controller..." type="search">
+              </div>
+              <div class="md:col-span-3">
+                <select aria-label="Category filter" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2 text-body-md text-on-surface" id="mkt-category">
+                  <option value="all">All Categories</option>
+                  <option value="cnc">CNC Machines</option>
+                  <option value="lathes">Lathes</option>
+                  <option value="compressors">Compressors</option>
+                  <option value="generators">Generators</option>
+                </select>
+              </div>
+              <div class="md:col-span-3">
+                <select aria-label="Hub filter" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2 text-body-md text-on-surface" id="mkt-hub">
+                  <option value="all">All Karnataka Hubs</option>
+                  <option value="Mysuru">Mysuru</option>
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Hubballi">Hubballi</option>
+                </select>
+              </div>
+              <label class="md:col-span-2 flex items-center justify-center gap-gutter-xs px-gutter-sm py-2 rounded bg-surface-container-low border border-outline-variant cursor-pointer">
+                <input class="rounded border-outline-variant text-primary" id="mkt-verified-only" type="checkbox">
+                <span class="font-label text-label-md text-on-surface">Verified Only</span>
+              </label>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" id="mkt-count">Showing 6 machines</p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch" id="mkt-grid"></div>
+        </section>
+
+        <!-- SIDE-BY-SIDE COMPARISON -->
+        <section class="bg-surface-container-low border-t border-outline-variant" id="compare-section">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-on-surface">Side-by-Side Machinery Comparison</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Select up to 3 machines above using “Compare” to evaluate specifications, pricing, and verification status.</p>
+              </div>
+              <button class="self-start sm:self-auto px-gutter-md py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:border-primary" id="btn-reset-compare" type="button">Reset Selection</button>
+            </div>
+            <div class="rounded-md bg-surface-container border border-outline-variant overflow-x-auto">
+              <table class="w-full text-left border-collapse" id="mkt-compare-table"></table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: INDIVIDUAL MACHINERY DETAILS (Modules 4, 9, 11)   -->
+      <!-- ========================================================= -->
+      <div data-view="details" hidden>
+        <div class="bg-surface-container-low border-b border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs flex-wrap">
+              <button class="font-body text-body-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer" data-nav="marketplace" type="button">Marketplace</button>
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant">chevron_right</span>
+              <span class="font-body text-body-md text-on-surface-variant" id="detail-breadcrumb-cat">CNC Machines</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant">chevron_right</span>
+              <span class="font-label text-label-lg text-on-surface" id="detail-breadcrumb-name">Ace Micromatic MCV-450</span>
+            </nav>
+            <div class="flex items-center gap-gutter-sm">
+              <label class="sr-only" for="detail-machine-switcher">Switch machine</label>
+              <select class="rounded bg-surface-container border border-outline-variant px-gutter-md py-1.5 text-body-md text-on-surface" id="detail-machine-switcher"></select>
+            </div>
+          </div>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl lg:py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="relative rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
+                <div class="aspect-[4/3] bg-surface-container-high overflow-hidden">
+                  <img alt="Machinery workshop photograph" class="w-full h-full object-cover" id="detail-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrBDequnC5JVQ7M5qqPXNJKqOvR8RbrKZyIpoE_O4JV4gG2fZRGnGoRM62Vws2g3ImQoW7Y5f3paEZ4SZgzYSKtS6JfyyJWlMEinCy2QSleHbRoHTgJmiKT3TjqITZLkIreD08_WzB4FhmHPjE2glnn3wv3cNg68RsN1Qem0PCqKzgVvgsQ9xSEHwanXd5WwBsQli97b0tLA8J5niqirwst4bS9hSyxCF3sOQj7_JWR7yIagK3S8jgAR">
+                </div>
+                <div class="absolute top-gutter-md left-gutter-md" id="detail-badge-slot"></div>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" id="detail-photo-caption">Inspected on shop floor — verified listing details below.</p>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                    <span class="font-label text-label-md text-primary" id="detail-cat-label">CNC Machines</span>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums" id="detail-id">Listing ID: RM-MYS-2048</span>
+                  </div>
+                  <h1 class="font-headline text-headline-md text-on-surface text-balance" id="detail-title">Ace Micromatic MCV-450 CNC</h1>
+                  <p class="font-body text-body-md text-on-surface-variant flex items-center gap-gutter-xs">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md text-primary shrink-0">location_on</span>
+                    <span id="detail-location">Hebbal Industrial Area, Mysuru</span>
+                  </p>
+                </div>
+
+                <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Asking Price (Ex-Works)</span>
+                  <p class="font-display text-headline-lg text-on-surface tabular-nums" id="detail-price">₹16,50,000</p>
+                  <span class="font-label text-label-sm text-on-surface-variant">+ 18% GST • Negotiable on inspection</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant">Manufacturing Year</span>
+                    <span class="font-title text-title-md text-on-surface tabular-nums" id="detail-year">2019</span>
+                  </div>
+                  <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant">Operating Hours</span>
+                    <span class="font-title text-title-md text-on-surface tabular-nums" id="detail-hours">4,820 hrs</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <button class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90" id="detail-btn-contact" type="button">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md">call</span>
+                    <span>Contact Seller &amp; Send Enquiry</span>
+                  </button>
+                  <button class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:border-primary" id="detail-btn-inspect" type="button">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md text-primary">fact_check</span>
+                    <span>Request Technician Inspection</span>
+                  </button>
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <button class="py-2.5 px-gutter-md rounded bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:border-primary" id="detail-btn-save" type="button">Save to Shortlist</button>
+                    <button class="py-2.5 px-gutter-md rounded bg-surface-container-low text-light-blue border border-outline-variant font-label text-label-md hover:border-primary" data-nav="compare" type="button">Compare Machines</button>
+                  </div>
+                </div>
+              </div>
+
+              <article class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">factory</span>
+                  </div>
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface">Sri Chamundeshwari Precision Works</h2>
+                    <p class="font-body text-body-md text-on-surface-variant">Verified Factory Seller • Mysuru, KA</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-surface-container-low border-y border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+              <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                <h2 class="font-headline text-headline-md text-on-surface">Technical Specifications</h2>
+                <div class="rounded-md bg-surface-container border border-outline-variant overflow-hidden">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-surface-container-high border-b border-outline-variant">
+                        <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant" scope="col">Parameter</th>
+                        <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant" scope="col">Specification</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant" id="detail-specs-body"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+                <h2 class="font-headline text-headline-md text-on-surface">Technician Verification Status</h2>
+                <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg" id="detail-verification-box"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: SELLER REGISTRATION & LISTING (Module 5)          -->
+      <!-- ========================================================= -->
+      <div data-view="sell" hidden>
+        <section class="bg-surface-container-low border-b border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-sm max-w-3xl">
+            <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-1 rounded-full bg-surface-container-high text-warning border border-outline-variant font-label text-label-sm">
+              <span aria-hidden="true" class="material-symbols-outlined text-label-md">science</span>
+              <span>Interactive Prototype — Client-Side State Only</span>
+            </span>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Seller Registration &amp; Machinery Listing</h1>
+            <p class="font-body text-body-lg text-on-surface-variant">Register your factory or workshop and publish machinery to the Karnataka marketplace.</p>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl lg:py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <form class="lg:col-span-8 flex flex-col gap-gutter-xl" id="sell-form">
+              <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+                  <h2 class="font-headline text-headline-sm text-on-surface">1. Seller &amp; Workshop Registration</h2>
+                  <p class="font-body text-body-md text-on-surface-variant">Factory or workshop details for B2B buyer verification.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Company / Workshop Name *</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="sell-company" required type="text" value="Sri Chamundeshwari Precision Works"></label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">GSTIN (Optional)</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface tabular-nums" id="sell-gst" type="text" value="29AABCS1429B1Z5"></label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Contact Person *</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="sell-contact" required type="text" value="Suresh Gowda"></label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Phone Number *</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface tabular-nums" id="sell-phone" required type="tel" value="+91 821 400 2200"></label>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+                  <h2 class="font-headline text-headline-sm text-on-surface">2. Machine Identity</h2>
+                  <p class="font-body text-body-md text-on-surface-variant">Core equipment name, category, and manufacturing details.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <label class="md:col-span-2 flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Machine Name *</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="sell-name" placeholder="e.g., Jyoti PX-20 Vertical Machining Center" required type="text"></label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface">Machinery Category *</span>
+                    <select class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="sell-category" required>
+                      <option value="cnc">CNC Machines</option>
+                      <option value="lathes">Lathes</option>
+                      <option value="compressors">Compressors</option>
+                      <option value="generators">Generators</option>
+                    </select>
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Manufacturing Year *</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface tabular-nums" id="sell-year" max="2026" min="1985" required type="number" value="2020"></label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Controller / Power Rating</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="sell-controller" placeholder="e.g., Fanuc 0i-MF • 8,000 RPM" type="text"></label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Operating Hours</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface tabular-nums" id="sell-hours" placeholder="e.g., 4,200 hrs" type="text"></label>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+                  <h2 class="font-headline text-headline-sm text-on-surface">3. Pricing, Location &amp; Inspection</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface">Expected Selling Price (INR) *</span>
+                    <div class="flex items-center rounded bg-surface-container-low border border-outline-variant px-gutter-md">
+                      <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant mr-gutter-sm">currency_rupee</span>
+                      <input class="w-full bg-transparent border-0 py-2.5 px-0 text-body-md text-on-surface tabular-nums focus:ring-0" id="sell-price" placeholder="12,50,000" required type="text">
+                    </div>
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md text-on-surface">Location (Karnataka Hub) *</span>
+                    <select class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="sell-location" required>
+                      <option value="Hebbal Industrial Area, Mysuru">Hebbal Industrial Area, Mysuru</option>
+                      <option value="Belavadi Industrial Estate, Mysuru">Belavadi Industrial Estate, Mysuru</option>
+                      <option value="Peenya Industrial Area, Bengaluru">Peenya Industrial Area, Bengaluru</option>
+                      <option value="Tarihal Industrial Area, Hubballi">Tarihal Industrial Area, Hubballi</option>
+                    </select>
+                  </label>
+                  <label class="md:col-span-2 flex items-center gap-gutter-sm cursor-pointer">
+                    <input checked class="rounded bg-surface-container-low border-outline-variant text-primary" id="sell-inspect-opt" type="checkbox">
+                    <span class="font-body text-body-md text-on-surface-variant">Request ReMach technician inspection (badge is awarded only after inspection passes)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-success-container text-on-success-container p-gutter-lg flex items-start gap-gutter-md" hidden id="sell-confirmation">
+                <span aria-hidden="true" class="material-symbols-outlined text-headline-sm shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg">Listing Published to Marketplace (Local Demo State)</h3>
+                  <p class="font-body text-body-md" id="sell-summary-text"></p>
+                  <div class="flex flex-wrap gap-gutter-md pt-gutter-xs">
+                    <button class="font-label text-label-md underline bg-transparent border-0 cursor-pointer" data-nav="seller" type="button">View in Seller Dashboard →</button>
+                    <button class="font-label text-label-md underline bg-transparent border-0 cursor-pointer" data-nav="verification" type="button">Complete Technician Inspection →</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md">
+                <p class="font-body text-body-md text-on-surface-variant">New listings start as Seller Listed until technician verification is completed.</p>
+                <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 shrink-0" type="submit">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md">publish</span>
+                  <span>Publish Machinery Listing</span>
+                </button>
+              </div>
+            </form>
+
+            <aside class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-24">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-on-surface">Live Marketplace Preview</h2>
+                <span class="font-label text-label-sm text-on-surface-variant">Updates as you type</span>
+              </div>
+              <article class="flex flex-col justify-between rounded-md bg-surface-container border border-outline-variant overflow-hidden">
+                <div class="flex flex-col">
+                  <div class="relative aspect-[4/3] bg-surface-container-high overflow-hidden">
+                    <img alt="Preview machine photograph" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBDequnC5JVQ7M5qqPXNJKqOvR8RbrKZyIpoE_O4JV4gG2fZRGnGoRM62Vws2g3ImQoW7Y5f3paEZ4SZgzYSKtS6JfyyJWlMEinCy2QSleHbRoHTgJmiKT3TjqITZLkIreD08_WzB4FhmHPjE2glnn3wv3cNg68RsN1Qem0PCqKzgVvgsQ9xSEHwanXd5WwBsQli97b0tLA8J5niqirwst4bS9hSyxCF3sOQj7_JWR7yIagK3S8jgAR">
+                    <div class="absolute top-gutter-sm left-gutter-sm">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Seller Listed • Pending Verification</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-gutter-sm p-gutter-lg">
+                    <h3 class="font-title text-title-lg text-on-surface" id="sell-preview-title">Jyoti PX-20 Vertical Machining Center</h3>
+                    <p class="font-body text-body-md text-on-surface-variant flex items-center gap-gutter-xs">
+                      <span aria-hidden="true" class="material-symbols-outlined text-title-md shrink-0">location_on</span>
+                      <span id="sell-preview-location">Hebbal Industrial Area, Mysuru</span>
+                    </p>
+                    <p class="font-headline text-headline-sm text-on-surface tabular-nums pt-gutter-xs" id="sell-preview-price">₹12,50,000</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums" id="sell-preview-meta">2020 • CNC Machines</span>
+                  <span class="font-label text-label-md text-primary">Inspect Details</span>
+                </footer>
+              </article>
+            </aside>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 5: TECHNICIAN VERIFICATION WORKBENCH (Modules 10, 11)-->
+      <!-- ========================================================= -->
+      <div data-view="verification" hidden>
+        <section class="bg-surface-container-low border-b border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs max-w-3xl">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span aria-hidden="true" class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+                    <span>Verified &amp; Tested Workflow</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-surface-container-high text-warning border border-outline-variant font-label text-label-sm">
+                    <span aria-hidden="true" class="material-symbols-outlined text-label-md">science</span>
+                    <span>Technician Workbench • Client-Side Demo</span>
+                  </span>
+                </div>
+                <h1 class="font-headline text-headline-lg text-on-surface text-balance">Technician Verification &amp; Inspection Portal</h1>
+                <p class="font-body text-body-md text-on-surface-variant">A machine receives the Verified &amp; Tested badge only after a certified ReMach technician records passing mechanical, electrical, and documentation checks below.</p>
+              </div>
+              <button class="self-start lg:self-auto px-gutter-lg py-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:border-primary" data-nav="marketplace" type="button">View Live Marketplace</button>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Verified &amp; Tested</span><p class="font-headline text-headline-lg text-success tabular-nums" id="ver-metric-verified">0</p></div>
+                <div class="w-11 h-11 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span></div>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Scheduled Visits</span><p class="font-headline text-headline-lg text-light-blue tabular-nums" id="ver-metric-scheduled">0</p></div>
+                <div class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">event_available</span></div>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Pending / Requested</span><p class="font-headline text-headline-lg text-warning tabular-nums" id="ver-metric-pending">0</p></div>
+                <div class="w-11 h-11 rounded bg-surface-container-high text-warning flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">pending_actions</span></div>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Issues Flagged</span><p class="font-headline text-headline-lg text-error tabular-nums" id="ver-metric-flagged">0</p></div>
+                <div class="w-11 h-11 rounded bg-surface-container-high text-error flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">report</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div><h2 class="font-headline text-headline-md text-on-surface">Inspection Queue</h2><p class="font-body text-body-md text-on-surface-variant">Select a machine to inspect and record test results.</p></div>
+                <select aria-label="Filter inspection queue" class="rounded bg-surface-container border border-outline-variant px-gutter-md py-2 text-body-md text-on-surface" id="ver-queue-filter">
+                  <option value="all">All Machines</option>
+                  <option value="unverified">Needs Inspection</option>
+                  <option value="verified">Verified &amp; Tested</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-md" id="ver-queue-list"></div>
+            </div>
+
+            <div class="lg:col-span-6 rounded-lg bg-surface-container border border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-blue">On-Site Inspection Form</span>
+                  <h2 class="font-headline text-headline-sm text-on-surface" id="wb-name">Select a Machine</h2>
+                  <p class="font-body text-body-md text-on-surface-variant" id="wb-meta">—</p>
+                </div>
+                <div id="wb-badge"></div>
+              </div>
+
+              <form class="flex flex-col gap-gutter-md" id="wb-form">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Assigned Technician</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="wb-tech" required type="text" value="Suresh Gowda (RM-TECH-08)"></label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Inspection Date</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface tabular-nums" id="wb-date" required type="text" value="29 Dec 2026"></label>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Spindle Runout / Mechanical</span><select class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="wb-spindle"><option value="Pass">Pass — Within OEM Tolerance</option><option value="Fail">Fail — Excessive Runout</option></select></label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Axis Backlash &amp; Hydraulics</span><select class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="wb-axis"><option value="Pass">Pass — Smooth Travel</option><option value="Fail">Fail — Backlash Fault</option></select></label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Electrical Cabinet &amp; Load</span><select class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="wb-elec"><option value="Pass">Pass — PLC &amp; 415V Verified</option><option value="Fail">Fail — Drive Fault</option></select></label>
+                  <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Serial &amp; Ownership Docs</span><select class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="wb-docs"><option value="Pass">Pass — Docs Matched</option><option value="Fail">Fail — Incomplete Docs</option></select></label>
+                </div>
+                <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Technician Inspection Notes</span><textarea class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="wb-notes" rows="3">Completed physical test run under load. Spindle bearings, lubrication pump, and safety interlocks operating normally.</textarea></label>
+                <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md text-body-md" hidden id="wb-feedback"></div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-sm pt-gutter-sm">
+                  <button class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-surface-container-high text-error border border-outline-variant font-label text-label-md hover:border-error" id="wb-btn-flag" type="button">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md">report</span>
+                    <span>Flag Issues / Hold Badge</span>
+                  </button>
+                  <button class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90" type="submit">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md">verified</span>
+                    <span>Approve &amp; Award Verified &amp; Tested</span>
+                  </button>
+                </div>
+              </form>
+              <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+                <span class="font-body text-body-md text-on-surface-variant">Changes sync immediately across all sections.</span>
+                <button class="font-label text-label-md text-light-blue hover:underline bg-transparent border-0 cursor-pointer shrink-0" id="wb-open-details" type="button">Open Machine Details →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 6: BUYER DASHBOARD (Module 6)                        -->
+      <!-- ========================================================= -->
+      <div data-view="buyer" hidden>
+        <section class="bg-surface-container-low border-b border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-14 h-14 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-md">person</span></div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-surface-container-high text-warning border border-outline-variant font-label text-label-sm"><span aria-hidden="true" class="material-symbols-outlined text-label-md">science</span><span>Demo Buyer Account • Sample Data Only</span></span>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums">Buyer ID: RM-BUY-1042</span>
+                  </div>
+                  <h1 class="font-headline text-headline-md text-on-surface">Welcome back, Rajesh Kulkarni</h1>
+                  <p class="font-body text-body-md text-on-surface-variant">Kaveri Precision Components • Hebbal Industrial Area, Mysuru, Karnataka • GST Verified Buyer</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+                <a class="px-gutter-md py-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:border-primary" href="#buyer-settings">Account Settings</a>
+                <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90" data-nav="marketplace" type="button">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md">search</span>
+                  <span>Browse Marketplace</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div><span class="font-label text-label-md text-on-surface-variant">Saved Machinery</span><p class="font-headline text-headline-lg text-on-surface tabular-nums" id="buyer-stat-saved">3</p></div>
+                <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">bookmark</span></div>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div><span class="font-label text-label-md text-on-surface-variant">Active Enquiries</span><p class="font-headline text-headline-lg text-on-surface tabular-nums" id="buyer-stat-enquiries">3</p></div>
+                <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">forum</span></div>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div><span class="font-label text-label-md text-on-surface-variant">Comparison Count</span><p class="font-headline text-headline-lg text-light-blue tabular-nums" id="buyer-stat-compare">2</p></div>
+                <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">compare_arrows</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div><h2 class="font-headline text-headline-md text-on-surface">Saved Machinery Listings</h2><p class="font-body text-body-md text-on-surface-variant">Shortlisted equipment saved for workshop evaluation and budget approval.</p></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch" id="buyer-saved-grid"></div>
+        </section>
+
+        <section class="bg-surface-container-low border-y border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+            <div><h2 class="font-headline text-headline-md text-on-surface">My Enquiries</h2><p class="font-body text-body-md text-on-surface-variant">Track seller responses and scheduled technician inspections.</p></div>
+            <div class="rounded-md bg-surface-container border border-outline-variant overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-high border-b border-outline-variant">
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant" scope="col">Machinery</th>
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant" scope="col">Seller &amp; Hub</th>
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant" scope="col">Date</th>
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant" scope="col">Status</th>
+                    <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant" scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant" id="buyer-enquiries-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section" id="buyer-settings">
+          <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="pb-gutter-md border-b border-outline-variant"><h2 class="font-headline text-headline-sm text-on-surface">Buyer Account Settings</h2><p class="font-body text-body-md text-on-surface-variant">Manage your company profile (client-side prototype only).</p></div>
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg" id="buyer-settings-form">
+              <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Company Name</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" type="text" value="Kaveri Precision Components"></label>
+              <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Primary Contact</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" type="text" value="Rajesh Kulkarni"></label>
+              <div class="md:col-span-2 flex items-center justify-between gap-gutter-md">
+                <span class="font-body text-body-md text-success" hidden id="buyer-settings-feedback">Prototype settings updated locally.</span>
+                <button class="ml-auto px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90" type="submit">Save Preferences</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 7: SELLER DASHBOARD (Module 7)                       -->
+      <!-- ========================================================= -->
+      <div data-view="seller" hidden>
+        <section class="bg-surface-container-low border-b border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-14 h-14 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-md">factory</span></div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm flex-wrap">
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-surface-container-high text-warning border border-outline-variant font-label text-label-sm"><span aria-hidden="true" class="material-symbols-outlined text-label-md">science</span><span>Demo Seller Account • Sample Data Only</span></span>
+                    <span class="font-label text-label-sm text-on-surface-variant tabular-nums">Seller ID: RM-SEL-0419</span>
+                  </div>
+                  <h1 class="font-headline text-headline-md text-on-surface">Sri Chamundeshwari Precision Works</h1>
+                  <p class="font-body text-body-md text-on-surface-variant">Plot 42, Hebbal Industrial Area, Mysuru, Karnataka • Verified B2B Seller • 96% Response Rate</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+                <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90" data-nav="sell" type="button">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md">add</span>
+                  <span>Add New Machinery</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div><span class="font-label text-label-md text-on-surface-variant">Total Listings</span><p class="font-headline text-headline-lg text-on-surface tabular-nums" id="seller-stat-total">3</p></div>
+                <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">inventory_2</span></div>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div><span class="font-label text-label-md text-on-surface-variant">Verified &amp; Tested</span><p class="font-headline text-headline-lg text-light-blue tabular-nums" id="seller-stat-verified">1</p></div>
+                <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">precision_manufacturing</span></div>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div><span class="font-label text-label-md text-on-surface-variant">Buyer Enquiries</span><p class="font-headline text-headline-lg text-warning tabular-nums">3</p></div>
+                <div class="w-12 h-12 rounded bg-surface-container-high text-warning flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm">mark_chat_unread</span></div>
+              </div>
+              <div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+                <div><span class="font-label text-label-md text-on-surface-variant">Completed Sales</span><p class="font-headline text-headline-lg text-success tabular-nums">2</p></div>
+                <div class="w-12 h-12 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0"><span aria-hidden="true" class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-md">
+            <div><h2 class="font-headline text-headline-md text-on-surface">My Machinery Listings</h2><p class="font-body text-body-md text-on-surface-variant">Manage your active equipment, pricing, and listing status.</p></div>
+            <button class="font-label text-label-lg text-light-blue hover:underline bg-transparent border-0 cursor-pointer" data-nav="sell" type="button">+ Add New Machinery</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch" id="seller-listings-grid"></div>
+        </section>
+
+        <section class="bg-surface-container-low border-y border-outline-variant">
+          <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-section flex flex-col gap-gutter-xl">
+            <div class="flex items-end justify-between gap-gutter-md">
+              <div><h2 class="font-headline text-headline-md text-on-surface">Verification Request Status</h2><p class="font-body text-body-md text-on-surface-variant">Request on-site technician inspections. Badges are awarded only after inspection passes.</p></div>
+              <button class="font-label text-label-lg text-light-blue hover:underline bg-transparent border-0 cursor-pointer" data-nav="verification" type="button">Open Technician Workbench →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch" id="seller-verification-grid"></div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer class="bg-surface-container-low border-t border-outline-variant" id="about">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-on-surface-variant">© 2026 ReMach Industrial Marketplace • Mysuru &amp; Karnataka • Buy • Sell • Reuse (Client-Side Prototype)</p>
+        <div class="flex items-center gap-gutter-lg">
+          <button class="font-body text-body-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer" data-nav="buyer" type="button">Buyer Dashboard</button>
+          <button class="font-body text-body-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer" data-nav="seller" type="button">Seller Dashboard</button>
+          <button class="font-body text-body-md text-on-surface-variant hover:text-on-surface bg-transparent border-0 cursor-pointer" data-nav="verification" type="button">Verification</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LOGIN / REGISTER MODAL -->
+  <div aria-labelledby="auth-modal-title" aria-modal="true" class="fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-gutter-lg" hidden id="auth-modal" role="dialog">
+    <div class="w-full max-w-md rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div><span class="font-label text-label-sm text-warning">Demo Account Switcher • Client-Side Only</span><h2 class="font-headline text-headline-sm text-on-surface" id="auth-modal-title">Login or Register</h2></div>
+        <button aria-label="Close modal" class="w-10 h-10 rounded bg-surface-container-high text-on-surface border border-outline-variant" id="auth-modal-close" type="button"><span aria-hidden="true" class="material-symbols-outlined text-title-lg">close</span></button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <button class="auth-jump flex items-center justify-between text-left p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary" data-nav="buyer" type="button">
+          <div><div class="font-title text-title-md text-on-surface">Buyer: Rajesh Kulkarni</div><div class="font-body text-body-md text-on-surface-variant">Kaveri Precision Components • Mysuru</div></div>
+          <span aria-hidden="true" class="material-symbols-outlined text-primary">arrow_forward</span>
+        </button>
+        <button class="auth-jump flex items-center justify-between text-left p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary" data-nav="seller" type="button">
+          <div><div class="font-title text-title-md text-on-surface">Seller: Sri Chamundeshwari Precision</div><div class="font-body text-body-md text-on-surface-variant">Hebbal Industrial Area • Mysuru</div></div>
+          <span aria-hidden="true" class="material-symbols-outlined text-primary">arrow_forward</span>
+        </button>
+        <button class="auth-jump flex items-center justify-between text-left p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary" data-nav="sell" type="button">
+          <div><div class="font-title text-title-md text-on-surface">New Seller Registration</div><div class="font-body text-body-md text-on-surface-variant">Register workshop &amp; list machinery</div></div>
+          <span aria-hidden="true" class="material-symbols-outlined text-primary">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT SELLER / REQUEST INSPECTION MODAL -->
+  <div aria-labelledby="action-modal-title" aria-modal="true" class="fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-gutter-lg" hidden id="action-modal" role="dialog">
+    <div class="w-full max-w-lg rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div><span class="font-label text-label-sm text-warning">Client-Side Prototype Simulation</span><h2 class="font-headline text-headline-sm text-on-surface" id="action-modal-title">Contact Seller</h2></div>
+        <button aria-label="Close modal" class="w-10 h-10 rounded bg-surface-container-high text-on-surface border border-outline-variant" id="action-modal-close" type="button"><span aria-hidden="true" class="material-symbols-outlined text-title-lg">close</span></button>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant" id="action-modal-desc"></p>
+      <form class="flex flex-col gap-gutter-md" id="action-modal-form">
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Your Name / Company</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="action-buyer-name" required type="text" value="Rajesh Kulkarni — Kaveri Precision"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Notes / Preferred Date</span><textarea class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface" id="action-notes" placeholder="Interested in inspecting this machine under power..." rows="3"></textarea></label>
+        <div class="p-gutter-md rounded bg-success-container text-on-success-container" hidden id="action-success"><p class="font-body text-body-md" id="action-success-text">Recorded locally in your Buyer Dashboard.</p></div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button class="px-gutter-md py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg" id="action-modal-cancel" type="button">Close</button>
+          <button class="px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg" id="action-modal-submit" type="submit">Send Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT PRICE MODAL -->
+  <div aria-labelledby="edit-modal-title" aria-modal="true" class="fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-gutter-lg" hidden id="edit-modal" role="dialog">
+    <div class="w-full max-w-md rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div><span class="font-label text-label-sm text-warning">Prototype Edit • Local State Only</span><h2 class="font-headline text-headline-sm text-on-surface" id="edit-modal-title">Edit Listing Price</h2></div>
+        <button aria-label="Close modal" class="w-10 h-10 rounded bg-surface-container-high text-on-surface border border-outline-variant" id="edit-modal-close" type="button"><span aria-hidden="true" class="material-symbols-outlined text-title-lg">close</span></button>
+      </div>
+      <form class="flex flex-col gap-gutter-md" id="edit-modal-form">
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Updated Asking Price (INR)</span><input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-2.5 text-body-md text-on-surface tabular-nums" id="edit-price-input" required type="text"></label>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button class="px-gutter-md py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md" id="edit-modal-cancel" type="button">Cancel</button>
+          <button class="px-gutter-lg py-2 rounded bg-primary text-on-primary font-label text-label-md" type="submit">Update Price</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="daa58926478650e6===../../images/cnc_ace_mcv450.jpg|||83db6f9e07a7f8d1===../../images/cnc_haas_vf2ss.jpg|||d79df2549f1356c7===../../images/lathe_lmw_smarturn.jpg|||9bfeb6d7778985dc===../../images/compressor_elgi_en30.jpg|||c39c643f3e91d12d===../../images/generator_kirloskar_125kva.jpg|||daa58926478650e6===../../images/cnc_ace_mcv450.jpg|||daa58926478650e6===../../images/cnc_ace_mcv450.jpg|||d79df2549f1356c7===../../images/lathe_lmw_smarturn.jpg|||9bfeb6d7778985dc===../../images/compressor_elgi_en30.jpg|||c39c643f3e91d12d===../../images/generator_kirloskar_125kva.jpg">
+    (function () {
+      const DEFAULT_MACHINES = [
+        { id: 'RM-MYS-2048', name: 'Ace Micromatic MCV-450 CNC', category: 'cnc', categoryLabel: 'CNC Machines', price: '₹16,50,000', year: 2019, hours: '4,820 hrs', location: 'Hebbal Industrial Area, Mysuru', hub: 'Mysuru', controller: 'Fanuc 0i-MF • 8,000 RPM', travel: '800 × 450 × 500 mm', verified: true, verificationStatus: 'Verified', inspectionDate: '12 Dec 2026', inspectionNotes: 'Spindle Runout 0.004 mm; X/Y/Z repeatability 0.008 mm; Fanuc drives load-tested.', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBDequnC5JVQ7M5qqPXNJKqOvR8RbrKZyIpoE_O4JV4gG2fZRGnGoRM62Vws2g3ImQoW7Y5f3paEZ4SZgzYSKtS6JfyyJWlMEinCy2QSleHbRoHTgJmiKT3TjqITZLkIreD08_WzB4FhmHPjE2glnn3wv3cNg68RsN1Qem0PCqKzgVvgsQ9xSEHwanXd5WwBsQli97b0tLA8J5niqirwst4bS9hSyxCF3sOQj7_JWR7yIagK3S8jgAR' },
+        { id: 'RM-BLR-3104', name: 'Haas VF-2SS Vertical Machining Center', category: 'cnc', categoryLabel: 'CNC Machines', price: '₹21,80,000', year: 2020, hours: '3,450 hrs', location: 'Peenya Industrial Area, Bengaluru', hub: 'Bengaluru', controller: 'Haas NGC • 12,000 RPM', travel: '762 × 406 × 508 mm', verified: true, verificationStatus: 'Verified', inspectionDate: '15 Dec 2026', inspectionNotes: 'CT-40 spindle balanced; coolant & chip auger tested under load.', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDREOaPx79VzdssBe1QZvyIXbByt-lAParVYOLPm5xJht1l6H449Hf3mqjg_fDiNkKHX07WlQ9cWdBTOVmTM2pwAmA99ZMzx8hOVRjahKPBx9ajizd17MaTBOz5OlFUUd8xfscVJ_TNRbCddCqlMHI_BM6vdU_Yl68Eg9yDwkrPRxqYkbzFz2BColw41swM6ABZNjkpJAuBChdEk1ngBRFHlorrE4zqy_QYD5KrqWRC9Vzwd_cpIHc' },
+        { id: 'RM-MYS-1922', name: 'LMW Smarturn CNC Turning Center', category: 'lathes', categoryLabel: 'Lathes', price: '₹9,40,000', year: 2018, hours: '6,150 hrs', location: 'Belavadi Industrial Estate, Mysuru', hub: 'Mysuru', controller: 'Fanuc 0i-TF • 3,500 RPM', travel: 'Ø320 × 500 mm Turning', verified: false, verificationStatus: 'Scheduled', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDeVa-Tm4gyVpAWI6fFXTMFN8QlA9qwFCcn_QVeprQOVhCkFS3-ST9YyMM-v-8ymCrg6-rSkjsS8xsPkGtiRRUSDN48WqjVVtHfKTdN7nc_p-Rxpksqq4Bl_A4DJrdPd6qt2LoNntwrbBHtKJpiiRd3qDGwkVdzDqz0dGgG4yyomIV9yvdO7odJRPztzyr7y-6AL9VyiNAQEZfVxlFaV1xWg5b88pdBtdvUyQh1m5ufHosywQfNFjmxdSsO4w' },
+        { id: 'RM-BLR-2280', name: 'ELGi EN 30 Screw Compressor', category: 'compressors', categoryLabel: 'Compressors', price: '₹4,25,000', year: 2021, hours: '2,900 hrs', location: 'Peenya Industrial Area, Bengaluru', hub: 'Bengaluru', controller: '22 kW / 30 HP • 125 CFM', travel: '8.5 bar Working Pressure', verified: false, verificationStatus: 'Requested', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBrDWnlKsxdxoG9DpggHiRuba4-LY_mVcD08AulFDSzTv0Pxpr_GslDnpk8uOim8l60k0JKaK3brWo9KekF2CclJ2cahzKq-WmR0x1TxNj3sSwHZD_YrkpD_cN9vcgNyvCf03zNaoadf0PJkoGkoGcwtYw1E1-Oh1t4cq1sDpa0l_H3RHUnUMUjRe4-O6ifVV43kz2n5KXGsc-rde-41V7mOBE1iLhZnQrlB8MgQWxyYkYws9yrxlN7Duk9JXkq' },
+        { id: 'RM-HBL-1105', name: 'Kirloskar 125 kVA DG Set', category: 'generators', categoryLabel: 'Generators', price: '₹6,80,000', year: 2020, hours: '1,840 hrs', location: 'Tarihal Industrial Area, Hubballi', hub: 'Hubballi', controller: '125 kVA • 415V 3-Phase', travel: 'Silent Acoustic Canopy', verified: true, verificationStatus: 'Verified', inspectionDate: '10 Dec 2026', inspectionNotes: 'Load bank tested at 100% kVA; AVR voltage stability & oil pressure verified.', image: 'https://lh3.googleusercontent.com/aida/ALJJyrDUvAlFx6l6YkJ26Sp7cT2hlfnn5ODLZXsfPZGabS0puRN6fTkRsZ5kM3hTBmldLURYw6JhR-qyYSdHfG2a93_d3EFBBd7AMNIAc7o_CHUW9XK91MJDkuyt5-C1GHrQVrO2mUFgmo3RBaSWJG4Q6hQHUn6g5RyCpu7P451zIgVXd6pzOov23ebADfsC7FLu8kZV52eL6tROPNCXp-VrCUKyFlyvm4HmJn2l2czHRqUer9_uMwkTCmbqQ3kZT-g6l3MIreIZ' },
+        { id: 'RM-HBL-1409', name: 'BFW BMV-45 Vertical Machining Center', category: 'cnc', categoryLabel: 'CNC Machines', price: '₹14,90,000', year: 2018, hours: '5,600 hrs', location: 'Tarihal Industrial Area, Hubballi', hub: 'Hubballi', controller: 'Mitsubishi M80 • 8,000 RPM', travel: '600 × 450 × 500 mm', verified: true, verificationStatus: 'Verified', inspectionDate: '14 Dec 2026', inspectionNotes: 'Spindle taper & ballscrew backlash within OEM tolerance.', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBDequnC5JVQ7M5qqPXNJKqOvR8RbrKZyIpoE_O4JV4gG2fZRGnGoRM62Vws2g3ImQoW7Y5f3paEZ4SZgzYSKtS6JfyyJWlMEinCy2QSleHbRoHTgJmiKT3TjqITZLkIreD08_WzB4FhmHPjE2glnn3wv3cNg68RsN1Qem0PCqKzgVvgsQ9xSEHwanXd5WwBsQli97b0tLA8J5niqirwst4bS9hSyxCF3sOQj7_JWR7yIagK3S8jgAR' }
+      ];
+
+      const DEFAULT_ENQUIRIES = [
+        { id: 'ENQ-101', machineId: 'RM-MYS-2048', machineName: 'Ace Micromatic MCV-450 CNC', sellerHub: 'Sri Chamundeshwari Precision • Mysuru', date: '18 Dec 2026', status: 'Seller Replied' },
+        { id: 'ENQ-102', machineId: 'RM-BLR-3104', machineName: 'Haas VF-2SS VMC', sellerHub: 'Peenya Tooling Systems • Bengaluru', date: '16 Dec 2026', status: 'Inspection Scheduled' },
+        { id: 'ENQ-103', machineId: 'RM-MYS-1922', machineName: 'LMW Smarturn CNC Lathe', sellerHub: 'Belavadi Precision Gears • Mysuru', date: '14 Dec 2026', status: 'Pending Reply' }
+      ];
+
+      function loadState(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+      function saveState(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+      let machines = loadState('remach_machines', DEFAULT_MACHINES);
+      let savedIds = loadState('remach_saved', ['RM-MYS-2048', 'RM-BLR-3104', 'RM-MYS-1922']);
+      let compareIds = loadState('remach_compare', ['RM-MYS-2048', 'RM-BLR-3104']);
+      let enquiries = loadState('remach_enquiries', DEFAULT_ENQUIRIES);
+      let activeDetailId = machines[0].id;
+      let activeInspectId = (machines.find(function (m) { return !m.verified; }) || machines[0]).id;
+      let activeEditId = null;
+
+      function badgeHtml(m) {
+        return m.verified
+          ? '<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span class="material-symbols-outlined text-label-md" style="font-variation-settings: \'FILL\' 1;">verified</span><span>Verified &amp; Tested</span></span>'
+          : '<span class="inline-flex items-center px-gutter-sm py-1 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">Seller Listed</span>';
+      }
+
+      const views = document.querySelectorAll('[data-view]');
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) { mobileDrawer.removeAttribute('hidden'); mobileToggle.setAttribute('aria-expanded', 'true'); }
+          else { mobileDrawer.setAttribute('hidden', ''); mobileToggle.setAttribute('aria-expanded', 'false'); }
+        });
+      }
+
+      function switchView(target) {
+        const viewName = target === 'compare' ? 'marketplace' : target;
+        views.forEach(function (v) {
+          if (v.getAttribute('data-view') === viewName) v.removeAttribute('hidden');
+          else v.setAttribute('hidden', '');
+        });
+        navTabs.forEach(function (t) {
+          const isMatch = t.getAttribute('data-nav') === target;
+          t.classList.toggle('text-light-blue', isMatch);
+          t.classList.toggle('text-on-surface-variant', !isMatch);
+        });
+        if (mobileDrawer && !mobileDrawer.hasAttribute('hidden')) {
+          mobileDrawer.setAttribute('hidden', '');
+          if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+        renderAll();
+        if (target === 'compare') {
+          const cmp = document.getElementById('compare-section');
+          if (cmp) cmp.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          switchView(el.getAttribute('data-nav'));
+        });
+      });
+
+      // Home render
+      function renderHome() {
+        const grid = document.getElementById('home-featured-grid');
+        if (!grid) return;
+        grid.innerHTML = machines.slice(0, 4).map(function (m) {
+          return '<article class="flex flex-col justify-between rounded-md bg-surface-container border border-outline-variant overflow-hidden hover:border-primary transition-colors h-full">' +
+            '<div class="flex flex-col flex-1">' +
+              '<div class="relative aspect-[4/3] bg-surface-container-high overflow-hidden">' +
+                '<img alt="' + m.name + '" class="w-full h-full object-cover" src="' + m.image + '">' +
+                '<div class="absolute top-gutter-sm left-gutter-sm">' + badgeHtml(m) + '</div>' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">' +
+                '<h3 class="font-title text-title-lg text-on-surface">' + m.name + '</h3>' +
+                '<p class="font-body text-body-md text-on-surface-variant">' + m.location + '</p>' +
+                '<p class="font-headline text-headline-sm text-on-surface tabular-nums">' + m.price + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">' +
+              '<span class="font-label text-label-md text-on-surface-variant">' + m.year + ' • ' + m.categoryLabel + '</span>' +
+              '<button class="open-detail-btn font-label text-label-md text-primary hover:underline bg-transparent border-0 cursor-pointer" data-id="' + m.id + '" type="button">Inspect Details</button>' +
+            '</footer>' +
+          '</article>';
+        }).join('');
+        grid.querySelectorAll('.open-detail-btn').forEach(function (b) {
+          b.addEventListener('click', function () { activeDetailId = b.getAttribute('data-id'); switchView('details'); });
+        });
+      }
+
+      document.getElementById('hero-search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('mkt-query').value = document.getElementById('hero-search-input').value;
+        document.getElementById('mkt-category').value = document.getElementById('hero-category-filter').value;
+        switchView('marketplace');
+      });
+
+      document.querySelectorAll('.cat-jump').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.getElementById('mkt-category').value = b.getAttribute('data-cat');
+          switchView('marketplace');
+        });
+      });
+
+      // Marketplace & Compare render
+      function renderMarketplace() {
+        const q = (document.getElementById('mkt-query').value || '').trim().toLowerCase();
+        const cat = document.getElementById('mkt-category').value;
+        const hub = document.getElementById('mkt-hub').value;
+        const verOnly = document.getElementById('mkt-verified-only').checked;
+
+        const filtered = machines.filter(function (m) {
+          if (cat !== 'all' && m.category !== cat) return false;
+          if (hub !== 'all' && m.hub !== hub) return false;
+          if (verOnly && !m.verified) return false;
+          if (q && !(m.name + ' ' + m.location + ' ' + m.controller).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('mkt-count').textContent = 'Showing ' + filtered.length + ' machine' + (filtered.length === 1 ? '' : 's');
+        const grid = document.getElementById('mkt-grid');
+        grid.innerHTML = filtered.map(function (m) {
+          const isCmp = compareIds.includes(m.id);
+          const isSav = savedIds.includes(m.id);
+          return '<article class="flex flex-col justify-between rounded-md bg-surface-container border border-outline-variant overflow-hidden hover:border-primary transition-colors h-full">' +
+            '<div class="flex flex-col flex-1">' +
+              '<div class="relative aspect-[4/3] bg-surface-container-high overflow-hidden">' +
+                '<img alt="' + m.name + '" class="w-full h-full object-cover" src="' + m.image + '">' +
+                '<div class="absolute top-gutter-sm left-gutter-sm">' + badgeHtml(m) + '</div>' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-sm p-gutter-lg flex-1">' +
+                '<span class="font-label text-label-sm text-primary">' + m.categoryLabel + ' • ' + m.id + '</span>' +
+                '<h3 class="font-title text-title-lg text-on-surface">' + m.name + '</h3>' +
+                '<p class="font-body text-body-md text-on-surface-variant">' + m.location + '</p>' +
+                '<p class="font-body text-body-md text-on-surface-variant">' + m.year + ' • ' + m.hours + '</p>' +
+                '<p class="font-headline text-headline-sm text-on-surface tabular-nums">' + m.price + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm flex-wrap">' +
+              '<div class="flex items-center gap-gutter-xs">' +
+                '<button class="mkt-save px-gutter-sm py-1.5 rounded border ' + (isSav ? 'bg-primary-container text-on-primary-container border-primary' : 'bg-surface-container-low text-on-surface-variant border-outline-variant') + ' font-label text-label-sm" data-id="' + m.id + '" type="button">' + (isSav ? 'Saved' : 'Save') + '</button>' +
+                '<button class="mkt-cmp px-gutter-sm py-1.5 rounded border ' + (isCmp ? 'bg-primary text-on-primary border-primary' : 'bg-surface-container-low text-on-surface-variant border-outline-variant') + ' font-label text-label-sm" data-id="' + m.id + '" type="button">' + (isCmp ? 'Comparing' : 'Compare') + '</button>' +
+              '</div>' +
+              '<button class="mkt-detail font-label text-label-md text-primary hover:underline bg-transparent border-0 cursor-pointer" data-id="' + m.id + '" type="button">Details →</button>' +
+            '</footer>' +
+          '</article>';
+        }).join('');
+
+        grid.querySelectorAll('.mkt-save').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const id = b.getAttribute('data-id');
+            if (savedIds.includes(id)) savedIds = savedIds.filter(function (x) { return x !== id; });
+            else savedIds.push(id);
+            saveState('remach_saved', savedIds);
+            renderAll();
+          });
+        });
+        grid.querySelectorAll('.mkt-cmp').forEach(function (b) {
+          b.addEventListener('click', function () {
+            const id = b.getAttribute('data-id');
+            if (compareIds.includes(id)) compareIds = compareIds.filter(function (x) { return x !== id; });
+            else if (compareIds.length < 3) compareIds.push(id);
+            saveState('remach_compare', compareIds);
+            renderAll();
+          });
+        });
+        grid.querySelectorAll('.mkt-detail').forEach(function (b) {
+          b.addEventListener('click', function () { activeDetailId = b.getAttribute('data-id'); switchView('details'); });
+        });
+
+        const selected = machines.filter(function (m) { return compareIds.includes(m.id); }).slice(0, 3);
+        const table = document.getElementById('mkt-compare-table');
+        if (selected.length === 0) {
+          table.innerHTML = '<tbody><tr><td class="p-gutter-lg text-center font-body text-body-md text-on-surface-variant">Select up to 3 machines above to compare side-by-side.</td></tr></tbody>';
+          return;
+        }
+        const headers = selected.map(function (m) { return '<th class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">' + m.name + '</th>'; }).join('');
+        const rows = [
+          ['Asking Price', function (m) { return '<span class="font-title text-title-md text-light-blue tabular-nums">' + m.price + '</span>'; }],
+          ['Year & Hours', function (m) { return m.year + ' • ' + m.hours; }],
+          ['Capacity / Travel', function (m) { return m.travel; }],
+          ['Controller / Drive', function (m) { return m.controller; }],
+          ['Karnataka Location', function (m) { return m.location; }],
+          ['Verification', function (m) { return badgeHtml(m); }]
+        ];
+        table.innerHTML = '<thead><tr class="bg-surface-container-high border-b border-outline-variant"><th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Specification</th>' + headers + '</tr></thead><tbody class="divide-y divide-outline-variant">' +
+          rows.map(function (r) {
+            return '<tr><td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">' + r[0] + '</td>' + selected.map(function (m) { return '<td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">' + r[1](m) + '</td>'; }).join('') + '</tr>';
+          }).join('') + '</tbody>';
+      }
+
+      ['mkt-query', 'mkt-category', 'mkt-hub', 'mkt-verified-only'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', renderMarketplace);
+        document.getElementById(id).addEventListener('change', renderMarketplace);
+      });
+      document.getElementById('btn-reset-compare').addEventListener('click', function () {
+        compareIds = [];
+        saveState('remach_compare', compareIds);
+        renderAll();
+      });
+
+      // Details render
+      function renderDetails() {
+        const m = machines.find(function (x) { return x.id === activeDetailId; }) || machines[0];
+        const switcher = document.getElementById('detail-machine-switcher');
+        switcher.innerHTML = machines.map(function (item) {
+          return '<option value="' + item.id + '"' + (item.id === m.id ? ' selected' : '') + '>' + item.name + '</option>';
+        }).join('');
+
+        document.getElementById('detail-breadcrumb-cat').textContent = m.categoryLabel;
+        document.getElementById('detail-breadcrumb-name').textContent = m.name;
+        document.getElementById('detail-cat-label').textContent = m.categoryLabel;
+        document.getElementById('detail-id').textContent = 'Listing ID: ' + m.id;
+        document.getElementById('detail-title').textContent = m.name;
+        document.getElementById('detail-location').textContent = m.location;
+        document.getElementById('detail-price').textContent = m.price;
+        document.getElementById('detail-year').textContent = m.year;
+        document.getElementById('detail-hours').textContent = m.hours;
+        document.getElementById('detail-photo').src = m.image;
+        document.getElementById('detail-badge-slot').innerHTML = badgeHtml(m);
+        document.getElementById('detail-specs-body').innerHTML =
+          '<tr><td class="px-gutter-lg py-gutter-md text-on-surface-variant">Controller / Drive</td><td class="px-gutter-lg py-gutter-md text-on-surface">' + m.controller + '</td></tr>' +
+          '<tr><td class="px-gutter-lg py-gutter-md text-on-surface-variant">Capacity / Travel</td><td class="px-gutter-lg py-gutter-md text-on-surface tabular-nums">' + m.travel + '</td></tr>' +
+          '<tr><td class="px-gutter-lg py-gutter-md text-on-surface-variant">Karnataka Hub</td><td class="px-gutter-lg py-gutter-md text-on-surface">' + m.hub + '</td></tr>' +
+          '<tr><td class="px-gutter-lg py-gutter-md text-on-surface-variant">Operating Hours</td><td class="px-gutter-lg py-gutter-md text-on-surface tabular-nums">' + m.hours + '</td></tr>';
+
+        const vbox = document.getElementById('detail-verification-box');
+        if (m.verified) {
+          vbox.innerHTML = '<div class="flex items-center gap-gutter-sm text-success"><span class="material-symbols-outlined" style="font-variation-settings: \'FILL\' 1;">verified</span><span class="font-title text-title-md">Verified &amp; Tested Report</span></div>' +
+            '<p class="font-body text-body-md text-on-surface-variant">' + (m.inspectionNotes || 'Passed spindle runout, axis backlash, electrical cabinet, and load tests.') + '</p>' +
+            '<span class="font-label text-label-sm text-on-surface-variant">Inspected: ' + (m.inspectionDate || 'Recent') + '</span>';
+        } else {
+          vbox.innerHTML = '<div class="font-title text-title-md text-warning">Pending Technician Verification (' + (m.verificationStatus || 'Seller Listed') + ')</div>' +
+            '<p class="font-body text-body-md text-on-surface-variant">This machine has not yet completed physical technician inspection, so no Verified &amp; Tested badge is displayed.</p>' +
+            '<button class="go-inspect-btn self-start px-gutter-md py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:border-primary" type="button">Inspect in Verification Portal →</button>';
+          vbox.querySelector('.go-inspect-btn').addEventListener('click', function () {
+            activeInspectId = m.id;
+            switchView('verification');
+          });
+        }
+      }
+
+      document.getElementById('detail-machine-switcher').addEventListener('change', function (e) {
+        activeDetailId = e.target.value;
+        renderDetails();
+      });
+      document.getElementById('detail-btn-save').addEventListener('click', function () {
+        if (!savedIds.includes(activeDetailId)) {
+          savedIds.push(activeDetailId);
+          saveState('remach_saved', savedIds);
+          renderAll();
+        }
+        document.getElementById('detail-btn-save').textContent = 'Saved in Shortlist';
+      });
+
+      // Sell Equipment
+      function updateSellPreview() {
+        document.getElementById('sell-preview-title').textContent = document.getElementById('sell-name').value.trim() || 'Jyoti PX-20 Vertical Machining Center';
+        const p = document.getElementById('sell-price').value.trim() || '12,50,000';
+        document.getElementById('sell-preview-price').textContent = p.startsWith('₹') ? p : ('₹' + p);
+        document.getElementById('sell-preview-location').textContent = document.getElementById('sell-location').value;
+        const catMap = { cnc: 'CNC Machines', lathes: 'Lathes', compressors: 'Compressors', generators: 'Generators' };
+        document.getElementById('sell-preview-meta').textContent = (document.getElementById('sell-year').value || '2020') + ' • ' + catMap[document.getElementById('sell-category').value];
+      }
+      ['sell-name', 'sell-price', 'sell-location', 'sell-year', 'sell-category'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateSellPreview);
+        document.getElementById(id).addEventListener('change', updateSellPreview);
+      });
+      document.getElementById('sell-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const cat = document.getElementById('sell-category').value;
+        const catMap = { cnc: 'CNC Machines', lathes: 'Lathes', compressors: 'Compressors', generators: 'Generators' };
+        const imgMap = { cnc: 'https://lh3.googleusercontent.com/aida/ALJJyrBDequnC5JVQ7M5qqPXNJKqOvR8RbrKZyIpoE_O4JV4gG2fZRGnGoRM62Vws2g3ImQoW7Y5f3paEZ4SZgzYSKtS6JfyyJWlMEinCy2QSleHbRoHTgJmiKT3TjqITZLkIreD08_WzB4FhmHPjE2glnn3wv3cNg68RsN1Qem0PCqKzgVvgsQ9xSEHwanXd5WwBsQli97b0tLA8J5niqirwst4bS9hSyxCF3sOQj7_JWR7yIagK3S8jgAR', lathes: 'https://lh3.googleusercontent.com/aida/ALJJyrDeVa-Tm4gyVpAWI6fFXTMFN8QlA9qwFCcn_QVeprQOVhCkFS3-ST9YyMM-v-8ymCrg6-rSkjsS8xsPkGtiRRUSDN48WqjVVtHfKTdN7nc_p-Rxpksqq4Bl_A4DJrdPd6qt2LoNntwrbBHtKJpiiRd3qDGwkVdzDqz0dGgG4yyomIV9yvdO7odJRPztzyr7y-6AL9VyiNAQEZfVxlFaV1xWg5b88pdBtdvUyQh1m5ufHosywQfNFjmxdSsO4w', compressors: 'https://lh3.googleusercontent.com/aida/ALJJyrBrDWnlKsxdxoG9DpggHiRuba4-LY_mVcD08AulFDSzTv0Pxpr_GslDnpk8uOim8l60k0JKaK3brWo9KekF2CclJ2cahzKq-WmR0x1TxNj3sSwHZD_YrkpD_cN9vcgNyvCf03zNaoadf0PJkoGkoGcwtYw1E1-Oh1t4cq1sDpa0l_H3RHUnUMUjRe4-O6ifVV43kz2n5KXGsc-rde-41V7mOBE1iLhZnQrlB8MgQWxyYkYws9yrxlN7Duk9JXkq', generators: 'https://lh3.googleusercontent.com/aida/ALJJyrDUvAlFx6l6YkJ26Sp7cT2hlfnn5ODLZXsfPZGabS0puRN6fTkRsZ5kM3hTBmldLURYw6JhR-qyYSdHfG2a93_d3EFBBd7AMNIAc7o_CHUW9XK91MJDkuyt5-C1GHrQVrO2mUFgmo3RBaSWJG4Q6hQHUn6g5RyCpu7P451zIgVXd6pzOov23ebADfsC7FLu8kZV52eL6tROPNCXp-VrCUKyFlyvm4HmJn2l2czHRqUer9_uMwkTCmbqQ3kZT-g6l3MIreIZ' };
+        const loc = document.getElementById('sell-location').value;
+        const hub = loc.includes('Mysuru') ? 'Mysuru' : (loc.includes('Bengaluru') ? 'Bengaluru' : 'Hubballi');
+        const p = document.getElementById('sell-price').value.trim();
+        const newMachine = {
+          id: 'RM-NEW-' + String(Math.floor(1000 + Math.random() * 9000)),
+          name: document.getElementById('sell-name').value.trim(),
+          category: cat,
+          categoryLabel: catMap[cat],
+          price: p.startsWith('₹') ? p : ('₹' + p),
+          year: Number(document.getElementById('sell-year').value) || 2020,
+          hours: document.getElementById('sell-hours').value.trim() || '3,200 hrs',
+          location: loc,
+          hub: hub,
+          controller: document.getElementById('sell-controller').value.trim() || 'Standard Industrial Control',
+          travel: 'Standard Capacity',
+          verified: false,
+          verificationStatus: document.getElementById('sell-inspect-opt').checked ? 'Requested' : 'Not Requested',
+          image: imgMap[cat]
+        };
+        machines.unshift(newMachine);
+        saveState('remach_machines', machines);
+        activeDetailId = newMachine.id;
+        activeInspectId = newMachine.id;
+        document.getElementById('sell-summary-text').textContent = newMachine.name + ' (' + newMachine.id + ') added as Seller Listed.';
+        document.getElementById('sell-confirmation').removeAttribute('hidden');
+        renderAll();
+      });
+
+      // Verification Workbench
+      function renderVerification() {
+        document.getElementById('ver-metric-verified').textContent = String(machines.filter(function (m) { return m.verified; }).length);
+        document.getElementById('ver-metric-scheduled').textContent = String(machines.filter(function (m) { return !m.verified && m.verificationStatus === 'Scheduled'; }).length);
+        document.getElementById('ver-metric-pending').textContent = String(machines.filter(function (m) { return !m.verified && m.verificationStatus !== 'Scheduled' && m.verificationStatus !== 'Issues Flagged'; }).length);
+        document.getElementById('ver-metric-flagged').textContent = String(machines.filter(function (m) { return !m.verified && m.verificationStatus === 'Issues Flagged'; }).length);
+
+        const filterVal = document.getElementById('ver-queue-filter').value;
+        const filtered = machines.filter(function (m) {
+          if (filterVal === 'verified') return m.verified;
+          if (filterVal === 'unverified') return !m.verified;
+          return true;
+        });
+
+        const qList = document.getElementById('ver-queue-list');
+        qList.innerHTML = filtered.map(function (m) {
+          const isSel = m.id === activeInspectId;
+          return '<div class="p-gutter-md rounded-md bg-surface-container border ' + (isSel ? 'border-primary' : 'border-outline-variant') + ' flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">' +
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<img alt="' + m.name + '" class="w-20 h-16 object-cover rounded shrink-0" src="' + m.image + '">' +
+              '<div class="min-w-0"><div class="flex items-center gap-gutter-sm flex-wrap"><span class="font-title text-title-md text-on-surface truncate">' + m.name + '</span>' + badgeHtml(m) + '</div><span class="font-body text-body-md text-on-surface-variant">' + m.id + ' • ' + m.hub + '</span></div>' +
+            '</div>' +
+            '<button class="ver-select shrink-0 px-gutter-md py-2 rounded ' + (isSel ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface border border-outline-variant') + ' font-label text-label-md" data-id="' + m.id + '" type="button">' + (isSel ? 'Inspecting' : 'Inspect') + '</button>' +
+          '</div>';
+        }).join('');
+        qList.querySelectorAll('.ver-select').forEach(function (b) {
+          b.addEventListener('click', function () {
+            activeInspectId = b.getAttribute('data-id');
+            document.getElementById('wb-feedback').setAttribute('hidden', '');
+            renderVerification();
+          });
+        });
+
+        const target = machines.find(function (m) { return m.id === activeInspectId; }) || machines[0];
+        document.getElementById('wb-name').textContent = target.name;
+        document.getElementById('wb-meta').textContent = target.id + ' • ' + target.location + ' • ' + target.price;
+        document.getElementById('wb-badge').innerHTML = badgeHtml(target);
+      }
+
+      document.getElementById('ver-queue-filter').addEventListener('change', renderVerification);
+      document.getElementById('wb-open-details').addEventListener('click', function () { activeDetailId = activeInspectId; switchView('details'); });
+      document.getElementById('wb-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const fail = ['wb-spindle', 'wb-axis', 'wb-elec', 'wb-docs'].some(function (id) { return document.getElementById(id).value === 'Fail'; });
+        const fb = document.getElementById('wb-feedback');
+        if (fail) {
+          fb.textContent = 'Cannot award Verified & Tested badge while any check is marked Fail.';
+          fb.className = 'rounded-md bg-surface-container-low border border-error p-gutter-md text-body-md text-error';
+          fb.removeAttribute('hidden');
+          return;
+        }
+        machines = machines.map(function (m) {
+          if (m.id === activeInspectId) {
+            m.verified = true;
+            m.verificationStatus = 'Verified';
+            m.inspectionDate = document.getElementById('wb-date').value;
+            m.inspectionNotes = document.getElementById('wb-notes').value;
+          }
+          return m;
+        });
+        saveState('remach_machines', machines);
+        fb.textContent = 'Inspection approved! Verified & Tested badge awarded and synced across all views.';
+        fb.className = 'rounded-md bg-success-container p-gutter-md text-body-md text-on-success-container';
+        fb.removeAttribute('hidden');
+        renderAll();
+      });
+      document.getElementById('wb-btn-flag').addEventListener('click', function () {
+        machines = machines.map(function (m) {
+          if (m.id === activeInspectId) { m.verified = false; m.verificationStatus = 'Issues Flagged'; }
+          return m;
+        });
+        saveState('remach_machines', machines);
+        const fb = document.getElementById('wb-feedback');
+        fb.textContent = 'Issues flagged. Verified & Tested badge withheld.';
+        fb.className = 'rounded-md bg-surface-container-low border border-error p-gutter-md text-body-md text-error';
+        fb.removeAttribute('hidden');
+        renderAll();
+      });
+
+      // Buyer Dashboard render
+      function renderBuyer() {
+        const saved = machines.filter(function (m) { return savedIds.includes(m.id); });
+        document.getElementById('buyer-stat-saved').textContent = String(saved.length);
+        document.getElementById('buyer-stat-enquiries').textContent = String(enquiries.length);
+        document.getElementById('buyer-stat-compare').textContent = String(compareIds.length);
+
+        document.getElementById('buyer-saved-grid').innerHTML = saved.map(function (m) {
+          return '<article class="flex flex-col justify-between rounded-md bg-surface-container border border-outline-variant overflow-hidden h-full">' +
+            '<div><div class="relative aspect-[4/3] bg-surface-container-high overflow-hidden"><img alt="' + m.name + '" class="w-full h-full object-cover" src="' + m.image + '"><div class="absolute top-gutter-sm left-gutter-sm">' + badgeHtml(m) + '</div></div>' +
+            '<div class="p-gutter-lg flex flex-col gap-gutter-xs"><h3 class="font-title text-title-lg text-on-surface">' + m.name + '</h3><p class="font-body text-body-md text-on-surface-variant">' + m.location + '</p><p class="font-headline text-headline-sm text-on-surface tabular-nums">' + m.price + '</p></div></div>' +
+            '<footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between"><button class="buy-open font-label text-label-md text-primary hover:underline bg-transparent border-0 cursor-pointer" data-id="' + m.id + '" type="button">Open Details</button><button class="buy-rem font-label text-label-md text-on-surface-variant hover:text-error bg-transparent border-0 cursor-pointer" data-id="' + m.id + '" type="button">Remove</button></footer>' +
+          '</article>';
+        }).join('');
+        document.querySelectorAll('.buy-open').forEach(function (b) { b.addEventListener('click', function () { activeDetailId = b.getAttribute('data-id'); switchView('details'); }); });
+        document.querySelectorAll('.buy-rem').forEach(function (b) {
+          b.addEventListener('click', function () {
+            savedIds = savedIds.filter(function (x) { return x !== b.getAttribute('data-id'); });
+            saveState('remach_saved', savedIds);
+            renderAll();
+          });
+        });
+
+        document.getElementById('buyer-enquiries-body').innerHTML = enquiries.map(function (enq) {
+          return '<tr><td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">' + enq.machineName + '</td><td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">' + enq.sellerHub + '</td><td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums">' + enq.date + '</td><td class="px-gutter-lg py-gutter-md"><span class="inline-flex items-center px-gutter-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">' + enq.status + '</span></td><td class="px-gutter-lg py-gutter-md"><button class="enq-open font-label text-label-md text-primary hover:underline bg-transparent border-0 cursor-pointer" data-id="' + enq.machineId + '" type="button">View Machine</button></td></tr>';
+        }).join('');
+        document.querySelectorAll('.enq-open').forEach(function (b) { b.addEventListener('click', function () { activeDetailId = b.getAttribute('data-id'); switchView('details'); }); });
+      }
+      document.getElementById('buyer-settings-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('buyer-settings-feedback').removeAttribute('hidden');
+      });
+
+      // Seller Dashboard render
+      function renderSeller() {
+        const list = machines.filter(function (m) { return m.id === 'RM-MYS-2048' || m.id === 'RM-MYS-1922' || m.id === 'RM-BLR-2280' || m.id.startsWith('RM-NEW-'); });
+        document.getElementById('seller-stat-total').textContent = String(list.length);
+        document.getElementById('seller-stat-verified').textContent = String(list.filter(function (m) { return m.verified; }).length);
+
+        document.getElementById('seller-listings-grid').innerHTML = list.map(function (m) {
+          return '<article class="flex flex-col justify-between rounded-md bg-surface-container border border-outline-variant overflow-hidden h-full">' +
+            '<div><div class="relative aspect-[4/3] bg-surface-container-high overflow-hidden"><img alt="' + m.name + '" class="w-full h-full object-cover" src="' + m.image + '"><div class="absolute top-gutter-sm left-gutter-sm">' + badgeHtml(m) + '</div></div>' +
+            '<div class="p-gutter-lg flex flex-col gap-gutter-xs"><button class="sel-open text-left font-title text-title-lg text-on-surface hover:text-primary bg-transparent border-0 p-0 cursor-pointer" data-id="' + m.id + '" type="button">' + m.name + '</button><p class="font-body text-body-md text-on-surface-variant">' + m.year + ' • ' + m.hub + '</p><p class="font-headline text-headline-sm text-on-surface tabular-nums">' + m.price + '</p></div></div>' +
+            '<footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between"><button class="sel-edit font-label text-label-md text-light-blue hover:underline bg-transparent border-0 cursor-pointer" data-id="' + m.id + '" type="button">Edit Price</button><button class="sel-rem font-label text-label-md text-on-surface-variant hover:text-error bg-transparent border-0 cursor-pointer" data-id="' + m.id + '" type="button">Remove</button></footer>' +
+          '</article>';
+        }).join('');
+
+        document.querySelectorAll('.sel-open').forEach(function (b) { b.addEventListener('click', function () { activeDetailId = b.getAttribute('data-id'); switchView('details'); }); });
+        document.querySelectorAll('.sel-edit').forEach(function (b) {
+          b.addEventListener('click', function () {
+            activeEditId = b.getAttribute('data-id');
+            const m = machines.find(function (x) { return x.id === activeEditId; });
+            if (m) document.getElementById('edit-price-input').value = m.price;
+            document.getElementById('edit-modal').removeAttribute('hidden');
+          });
+        });
+        document.querySelectorAll('.sel-rem').forEach(function (b) {
+          b.addEventListener('click', function () {
+            machines = machines.filter(function (x) { return x.id !== b.getAttribute('data-id'); });
+            saveState('remach_machines', machines);
+            renderAll();
+          });
+        });
+
+        document.getElementById('seller-verification-grid').innerHTML = list.map(function (m) {
+          if (m.verified) {
+            return '<div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md"><div><div class="flex items-center justify-between gap-gutter-sm"><span class="font-title text-title-md text-on-surface">' + m.name + '</span>' + badgeHtml(m) + '</div><p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Inspected at ' + m.hub + ' Hub.</p></div><button class="sel-ver font-label text-label-md text-light-blue hover:underline text-left bg-transparent border-0 p-0 cursor-pointer" data-id="' + m.id + '" type="button">View Inspection Record →</button></div>';
+          }
+          return '<div class="p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md"><div><div class="flex items-center justify-between gap-gutter-sm"><span class="font-title text-title-md text-on-surface">' + m.name + '</span><span class="px-gutter-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">' + (m.verificationStatus || 'Seller Listed') + '</span></div><p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Run technician inspection to award Verified &amp; Tested badge.</p></div><button class="sel-ver font-label text-label-md text-light-blue hover:underline text-left bg-transparent border-0 p-0 cursor-pointer" data-id="' + m.id + '" type="button">Open in Technician Workbench →</button></div>';
+        }).join('');
+        document.querySelectorAll('.sel-ver').forEach(function (b) { b.addEventListener('click', function () { activeInspectId = b.getAttribute('data-id'); switchView('verification'); }); });
+      }
+
+      // Modals
+      const authModal = document.getElementById('auth-modal');
+      document.getElementById('open-auth-modal').addEventListener('click', function () { authModal.removeAttribute('hidden'); });
+      document.getElementById('open-auth-modal-mobile').addEventListener('click', function () { authModal.removeAttribute('hidden'); });
+      document.getElementById('auth-modal-close').addEventListener('click', function () { authModal.setAttribute('hidden', ''); });
+      document.querySelectorAll('.auth-jump').forEach(function (b) {
+        b.addEventListener('click', function () { authModal.setAttribute('hidden', ''); switchView(b.getAttribute('data-nav')); });
+      });
+
+      const actionModal = document.getElementById('action-modal');
+      let actionMode = 'enquiry';
+      function openActionModal(mode) {
+        actionMode = mode;
+        const m = machines.find(function (x) { return x.id === activeDetailId; }) || machines[0];
+        document.getElementById('action-modal-title').textContent = mode === 'inspection' ? 'Request Technician Inspection' : 'Contact Seller';
+        document.getElementById('action-modal-desc').textContent = m.name + ' (' + m.location + ')';
+        document.getElementById('action-modal-submit').textContent = mode === 'inspection' ? 'Schedule Inspection' : 'Send Enquiry';
+        document.getElementById('action-success').setAttribute('hidden', '');
+        actionModal.removeAttribute('hidden');
+      }
+      document.getElementById('detail-btn-contact').addEventListener('click', function () { openActionModal('enquiry'); });
+      document.getElementById('detail-btn-inspect').addEventListener('click', function () { openActionModal('inspection'); });
+      document.getElementById('action-modal-close').addEventListener('click', function () { actionModal.setAttribute('hidden', ''); });
+      document.getElementById('action-modal-cancel').addEventListener('click', function () { actionModal.setAttribute('hidden', ''); });
+      document.getElementById('action-modal-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const m = machines.find(function (x) { return x.id === activeDetailId; }) || machines[0];
+        enquiries.unshift({
+          id: 'ENQ-' + String(Math.floor(200 + Math.random() * 800)),
+          machineId: m.id,
+          machineName: m.name,
+          sellerHub: m.hub + ' Industrial Hub',
+          date: '29 Dec 2026',
+          status: actionMode === 'inspection' ? 'Inspection Requested' : 'Enquiry Sent'
+        });
+        saveState('remach_enquiries', enquiries);
+        document.getElementById('action-success').removeAttribute('hidden');
+        renderAll();
+      });
+
+      const editModal = document.getElementById('edit-modal');
+      document.getElementById('edit-modal-close').addEventListener('click', function () { editModal.setAttribute('hidden', ''); });
+      document.getElementById('edit-modal-cancel').addEventListener('click', function () { editModal.setAttribute('hidden', ''); });
+      document.getElementById('edit-modal-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = document.getElementById('edit-price-input').value.trim();
+        const formatted = val.startsWith('₹') ? val : ('₹' + val);
+        machines = machines.map(function (m) { if (m.id === activeEditId) m.price = formatted; return m; });
+        saveState('remach_machines', machines);
+        editModal.setAttribute('hidden', '');
+        renderAll();
+      });
+
+      function renderAll() {
+        renderHome();
+        renderMarketplace();
+        renderDetails();
+        renderVerification();
+        renderBuyer();
+        renderSeller();
+      }
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
