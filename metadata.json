@@ -1,0 +1,6 @@
+{
+  "name": "ReMach",
+  "description": "Karnataka's unified industrial machinery marketplace to buy, sell, inspect, and reuse verified CNC machines, lathes, compressors, generators, and motors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
